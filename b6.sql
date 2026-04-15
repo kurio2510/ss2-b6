@@ -1,0 +1,20 @@
+create database Book_lib;
+
+use Book_lib;
+
+CREATE TABLE BOOK (
+    BookID CHAR(5) PRIMARY KEY,
+    BookName VARCHAR(200) NOT NULL,
+    Amount INT CHECK (so_luong >= 0),
+    Rent DECIMAL(10,2) DEFAULT 5000
+);
+
+ALTER TABLE BOOK
+ADD Date_added DATE;
+
+CREATE TABLE BORROW_BOOKS (
+    BorrowID INT AUTO_INCREMENT PRIMARY KEY,
+    BookID CHAR(5),
+    BorrowDate DATE DEFAULT (CURRENT_DATE),
+    FOREIGN KEY (BookID) REFERENCES BOOK(BookID)
+);
